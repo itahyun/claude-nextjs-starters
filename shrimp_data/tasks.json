@@ -1,0 +1,758 @@
+{
+  "tasks": [
+    {
+      "id": "38410b6c-7f19-43ef-8cff-6c737805a755",
+      "name": "[Phase 1] @notionhq/client 패키지 설치",
+      "description": "Notion API 사용을 위한 @notionhq/client 패키지를 설치한다. npm install @notionhq/client 실행 후 package.json에 반영되었는지 확인하고 npm run dev 오류 없음을 검증한다.",
+      "status": "pending",
+      "dependencies": [],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "package.json",
+          "type": "TO_MODIFY",
+          "description": "@notionhq/client 의존성 추가"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. npm install @notionhq/client 실행\n2. package.json dependencies 확인\n3. npm run dev 실행 — 빌드 오류 없음 확인\n4. docs/ROADMAP.md Phase 1 해당 항목 체크",
+      "verificationCriteria": "package.json dependencies에 @notionhq/client 항목 존재. npm run dev 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "b7058e9b-8317-4290-8b98-cad7b3afb480",
+      "name": "[Phase 1] .env.local 환경변수 파일 생성",
+      "description": "Notion API 연동에 필요한 NOTION_API_KEY, NOTION_DATABASE_ID 환경변수를 .env.local에 정의한다. .gitignore에 포함되어 있는지 확인한다.",
+      "status": "pending",
+      "dependencies": [],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": ".env.local",
+          "type": "CREATE",
+          "description": "Notion 환경변수"
+        },
+        {
+          "path": ".gitignore",
+          "type": "REFERENCE",
+          "description": ".env.local 제외 확인"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 프로젝트 루트에 .env.local 생성\n2. NOTION_API_KEY=<Integration Secret> 추가\n3. NOTION_DATABASE_ID=<DB ID> 추가\n4. .gitignore에 .env.local 포함 여부 확인\n5. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": ".env.local 파일 존재. .gitignore에 .env.local 포함됨.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "c60b4425-a42a-40db-823c-3e06a3dfda78",
+      "name": "[Phase 1] src/lib/env.ts Notion 환경변수 Zod 검증 추가",
+      "description": "기존 src/lib/env.ts Zod 스키마에 NOTION_API_KEY와 NOTION_DATABASE_ID 필드를 추가한다. 누락 시 런타임 오류가 발생해야 한다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "b7058e9b-8317-4290-8b98-cad7b3afb480"
+        }
+      ],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "src/lib/env.ts",
+          "type": "TO_MODIFY",
+          "description": "Notion 환경변수 Zod 검증 추가"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/lib/env.ts 기존 내용 읽기\n2. Zod 스키마에 NOTION_API_KEY: z.string().min(1), NOTION_DATABASE_ID: z.string().min(1) 추가\n3. parsed 결과 export\n4. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "NOTION_API_KEY 또는 NOTION_DATABASE_ID 누락 시 런타임 오류 발생. TypeScript strict 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "2215807a-9e25-4c6e-b712-67eda6240066",
+      "name": "[Phase 1] src/types/notion.ts 공통 타입 정의",
+      "description": "Notion CMS 블로그 전용 TypeScript 공통 타입을 src/types/notion.ts에 정의한다. NotionPost, NotionBlock, PostStatus, NotionRichText 포함.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "38410b6c-7f19-43ef-8cff-6c737805a755"
+        }
+      ],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "src/types/notion.ts",
+          "type": "CREATE",
+          "description": "Notion 공통 타입 정의"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/types/ 폴더 생성\n2. src/types/notion.ts 생성\n3. PostStatus = '발행됨' | '초안' | '비공개' union 타입\n4. NotionRichText = { plainText: string; href: string | null } 타입\n5. NotionPost = { id, title, slug, category, tags: string[], publishedAt, status: PostStatus, description } 인터페이스\n6. NotionBlock = { id: string; type: string; [key: string]: unknown } 인터페이스\n7. any 타입 미사용. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "TypeScript strict 모드 오류 없음. any 타입 미사용. 모든 필드 타입 명시.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "1eaa5cb2-3a87-4543-a10c-3fb4ae1ff8c5",
+      "name": "[Phase 1] Notion API 연결 기본 테스트",
+      "description": "Notion 클라이언트로 API 호출이 성공하는지 확인한다. databases.retrieve 호출로 DB 정보를 콘솔에 출력한다. 테스트 코드는 확인 후 제거한다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "c60b4425-a42a-40db-823c-3e06a3dfda78"
+        },
+        {
+          "taskId": "2215807a-9e25-4c6e-b712-67eda6240066"
+        }
+      ],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "src/lib/env.ts",
+          "type": "REFERENCE",
+          "description": "환경변수 참조"
+        },
+        {
+          "path": "src/types/notion.ts",
+          "type": "REFERENCE",
+          "description": "타입 참조"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "Phase 1 완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 임시 스크립트 또는 dev 환경에서 Client 초기화\n2. notion.databases.retrieve({ database_id: env.NOTION_DATABASE_ID }) 호출\n3. 콘솔 출력으로 성공 확인\n4. 테스트 코드 제거\n5. docs/ROADMAP.md Phase 1 완료 기준 전체 체크",
+      "verificationCriteria": "Notion API 호출 성공. 콘솔에 데이터베이스 정보 출력. npm run dev 오류 없음. TypeScript strict 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "976b5a60-af4b-4481-8e66-ba6ea11bd55c",
+      "name": "[Phase 2] src/lib/notion.ts Notion 클라이언트 및 API 함수 구현",
+      "description": "Notion 클라이언트 초기화와 getPosts(), getPost(id) 함수를 구현한다. getPosts는 Status=발행됨 필터 + 최신순 정렬, getPost는 페이지 메타 + 블록 전체 반환.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "1eaa5cb2-3a87-4543-a10c-3fb4ae1ff8c5"
+        }
+      ],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "src/lib/notion.ts",
+          "type": "CREATE",
+          "description": "Notion API 클라이언트 및 함수"
+        },
+        {
+          "path": "src/types/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "반환 타입"
+        },
+        {
+          "path": "src/lib/env.ts",
+          "type": "DEPENDENCY",
+          "description": "환경변수"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/lib/notion.ts 생성\n2. const notion = new Client({ auth: env.NOTION_API_KEY })\n3. getPosts(): Promise<NotionPost[]> — databases.query로 filter(status=발행됨) + sort(Published 내림차순) + pagination(has_more 처리)\n4. getPost(id): Promise<{ post: NotionPost; blocks: NotionBlock[] }> — pages.retrieve + blocks.children.list(pagination)\n5. Notion 응답을 NotionPost/NotionBlock 타입으로 매핑\n6. any 타입 금지, @/ 경로 별칭 사용\n7. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "getPosts() Status=발행됨 글만 반환. getPost(id) 블록 배열 반환. TypeScript strict 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "f1916bc7-9083-48d9-bc9a-0c0e81ea1deb",
+      "name": "[Phase 2] 블로그용 Header 컴포넌트 구현",
+      "description": "기존 src/components/layout/header.tsx를 블로그 내비게이션(홈, 카테고리)과 다크모드 토글이 포함된 헤더로 교체한다. 모바일 메뉴는 Sheet 컴포넌트 활용.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "1eaa5cb2-3a87-4543-a10c-3fb4ae1ff8c5"
+        }
+      ],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/layout/header.tsx",
+          "type": "TO_MODIFY",
+          "description": "블로그용 헤더로 교체"
+        },
+        {
+          "path": "src/components/theme-toggle.tsx",
+          "type": "DEPENDENCY",
+          "description": "테마 토글 재사용"
+        },
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "DEPENDENCY",
+          "description": "모바일 메뉴"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "DEPENDENCY",
+          "description": "cn() 유틸리티"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 기존 header.tsx 내용 확인 후 교체\n2. 사이트명/로고 + 내비게이션 링크(홈, 카테고리)\n3. theme-toggle.tsx 재사용\n4. 모바일: Sheet 컴포넌트로 햄버거 메뉴\n5. cn() 유틸리티, @/ 경로 별칭 사용\n6. Server Component로 작성(상태 없음)\n7. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "헤더 렌더링 확인. 내비게이션 링크 동작. 다크모드 토글 동작. 모바일 Sheet 메뉴 동작.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "20161148-4040-4d46-a7d2-c9eb3ef00abc",
+      "name": "[Phase 2] 블로그용 Footer 컴포넌트 구현",
+      "description": "기존 src/components/layout/footer.tsx를 블로그용 푸터(저작권, 간단한 링크)로 교체한다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "1eaa5cb2-3a87-4543-a10c-3fb4ae1ff8c5"
+        }
+      ],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/layout/footer.tsx",
+          "type": "TO_MODIFY",
+          "description": "블로그용 푸터로 교체"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "DEPENDENCY",
+          "description": "cn() 유틸리티"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 기존 footer.tsx 내용 확인 후 교체\n2. 저작권 표시 (© {year} 사이트명)\n3. 간단한 외부 링크(GitHub 등)\n4. Tailwind 반응형 스타일, cn() 사용\n5. Server Component\n6. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "푸터 렌더링 확인. 반응형 레이아웃 정상.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "4750a651-755b-4e0d-b17b-86502efbe89b",
+      "name": "[Phase 2] src/app/layout.tsx 루트 레이아웃 Header/Footer 통합",
+      "description": "루트 레이아웃에 새 Header와 Footer를 통합한다. ThemeProvider 유지, html lang=ko 설정.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "f1916bc7-9083-48d9-bc9a-0c0e81ea1deb"
+        },
+        {
+          "taskId": "20161148-4040-4d46-a7d2-c9eb3ef00abc"
+        }
+      ],
+      "createdAt": "2026-06-05T14:37:40.644Z",
+      "updatedAt": "2026-06-05T14:37:40.644Z",
+      "relatedFiles": [
+        {
+          "path": "src/app/layout.tsx",
+          "type": "TO_MODIFY",
+          "description": "Header/Footer 통합"
+        },
+        {
+          "path": "src/components/layout/header.tsx",
+          "type": "DEPENDENCY",
+          "description": "헤더"
+        },
+        {
+          "path": "src/components/layout/footer.tsx",
+          "type": "DEPENDENCY",
+          "description": "푸터"
+        },
+        {
+          "path": "src/components/providers/theme-provider.tsx",
+          "type": "DEPENDENCY",
+          "description": "테마 프로바이더"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "Phase 2 완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 기존 layout.tsx 읽기\n2. ThemeProvider 유지\n3. Header, Footer import 후 <body> 내 감싸기: Header → {children} → Footer\n4. html lang='ko' 설정\n5. npm run dev 오류 없음 확인\n6. docs/ROADMAP.md Phase 2 완료 기준 전체 체크",
+      "verificationCriteria": "모든 페이지에 Header/Footer 렌더링 확인. npm run dev 오류 없음. TypeScript strict 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Next.js 15.5.3 App Router + React 19 + TypeScript strict. ROADMAP.md Phase 순서 엄수. 각 Phase 완료 기준 충족 후 다음 Phase 진행. any 타입 금지, @/ 경로 별칭 필수, Server Component 우선, 단일 파일 300줄 이하, 반응형 필수(375/768/1280px). 작업 완료 시 docs/ROADMAP.md 해당 항목 체크."
+    },
+    {
+      "id": "2a9e9a74-2d85-4ca7-aa75-7c3c3cd9864b",
+      "name": "[Phase 3] NotionRenderer 블록 렌더러 구현",
+      "description": "src/components/blog/NotionRenderer.tsx를 구현한다. paragraph, heading_1~3, code, image, quote, divider, numbered_list_item, bulleted_list_item 블록 타입을 렌더링한다. 미지원 블록은 null 반환.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "4750a651-755b-4e0d-b17b-86502efbe89b"
+        }
+      ],
+      "createdAt": "2026-06-05T14:38:20.105Z",
+      "updatedAt": "2026-06-05T14:38:20.105Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/blog/NotionRenderer.tsx",
+          "type": "CREATE",
+          "description": "Notion 블록 렌더러"
+        },
+        {
+          "path": "src/types/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "NotionBlock 타입"
+        },
+        {
+          "path": "src/lib/utils.ts",
+          "type": "DEPENDENCY",
+          "description": "cn() 유틸리티"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/components/blog/ 폴더 생성\n2. NotionRenderer.tsx 생성 — props: { blocks: NotionBlock[] }\n3. 블록 타입별 switch문으로 렌더링 컴포넌트 반환\n4. paragraph: <p>, heading_1: <h1>, heading_2: <h2>, heading_3: <h3>\n5. code: <pre><code className={language}>\n6. image: next/image 사용\n7. quote: <blockquote>, divider: <hr>\n8. list items: <ul>/<ol> 적절히 묶기\n9. 미지원 타입: null 반환(오류 throw 금지)\n10. 300줄 초과 시 블록별 서브 컴포넌트 분리\n11. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "8가지 블록 타입 렌더링 정상. 미지원 블록 null 반환. TypeScript strict 오류 없음. 300줄 이하.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 3 핵심 기능 개발. NotionRenderer, PostCard, PostList, 홈페이지, 글 상세 페이지 구현."
+    },
+    {
+      "id": "9696288e-cc5d-4ddb-abdd-1e2f85d4bc54",
+      "name": "[Phase 3] PostCard 글 카드 컴포넌트 구현",
+      "description": "src/components/blog/PostCard.tsx를 구현한다. 제목, 카테고리 배지, 발행일, 태그를 표시하는 카드 컴포넌트. shadcn/ui Card + Badge 활용.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "2a9e9a74-2d85-4ca7-aa75-7c3c3cd9864b"
+        }
+      ],
+      "createdAt": "2026-06-05T14:38:20.105Z",
+      "updatedAt": "2026-06-05T14:38:20.105Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/blog/PostCard.tsx",
+          "type": "CREATE",
+          "description": "글 카드 컴포넌트"
+        },
+        {
+          "path": "src/types/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "NotionPost 타입"
+        },
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "DEPENDENCY",
+          "description": "Card 컴포넌트"
+        },
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "DEPENDENCY",
+          "description": "Badge 컴포넌트"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/components/blog/PostCard.tsx 생성\n2. props: { post: NotionPost }\n3. shadcn Card 컴포넌트 활용\n4. 카테고리: Badge 컴포넌트\n5. 발행일: 한국어 포맷(yyyy년 MM월 dd일)\n6. 태그: Badge variant='outline'\n7. 제목 클릭 시 /blog/[slug] 링크\n8. Server Component\n9. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "제목/카테고리/발행일/태그 렌더링 확인. /blog/[slug] 링크 동작. TypeScript strict 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 3 핵심 기능 개발. NotionRenderer, PostCard, PostList, 홈페이지, 글 상세 페이지 구현."
+    },
+    {
+      "id": "f23997e1-a096-4b0b-a638-45a34eead21b",
+      "name": "[Phase 3] PostList 글 목록 래퍼 구현",
+      "description": "src/components/blog/PostList.tsx를 구현한다. PostCard 목록을 감싸는 그리드 래퍼 컴포넌트. 글이 없을 때 빈 상태 표시.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "9696288e-cc5d-4ddb-abdd-1e2f85d4bc54"
+        }
+      ],
+      "createdAt": "2026-06-05T14:38:20.105Z",
+      "updatedAt": "2026-06-05T14:38:20.105Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/blog/PostList.tsx",
+          "type": "CREATE",
+          "description": "글 목록 래퍼"
+        },
+        {
+          "path": "src/components/blog/PostCard.tsx",
+          "type": "DEPENDENCY",
+          "description": "PostCard"
+        },
+        {
+          "path": "src/types/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "NotionPost 타입"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/components/blog/PostList.tsx 생성\n2. props: { posts: NotionPost[] }\n3. grid 레이아웃(모바일 1열, 태블릿 2열, 데스크톱 3열)\n4. posts.length === 0 시 빈 상태 메시지 표시\n5. PostCard 렌더링\n6. Server Component\n7. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "글 목록 그리드 렌더링. 빈 상태 메시지 표시. 반응형 레이아웃 동작.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 3 핵심 기능 개발. NotionRenderer, PostCard, PostList, 홈페이지, 글 상세 페이지 구현."
+    },
+    {
+      "id": "feabcf6b-6b11-485b-9297-86d3d1be620f",
+      "name": "[Phase 3] 홈페이지 글 목록 구현",
+      "description": "src/app/page.tsx를 마케팅 랜딩에서 블로그 글 목록 홈페이지로 교체한다. getPosts()로 최근 글 10개를 가져와 PostList로 렌더링. metadata export 포함.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "f23997e1-a096-4b0b-a638-45a34eead21b"
+        },
+        {
+          "taskId": "976b5a60-af4b-4481-8e66-ba6ea11bd55c"
+        }
+      ],
+      "createdAt": "2026-06-05T14:38:20.105Z",
+      "updatedAt": "2026-06-05T14:38:20.105Z",
+      "relatedFiles": [
+        {
+          "path": "src/app/page.tsx",
+          "type": "TO_MODIFY",
+          "description": "홈페이지 글 목록으로 교체"
+        },
+        {
+          "path": "src/components/blog/PostList.tsx",
+          "type": "DEPENDENCY",
+          "description": "글 목록"
+        },
+        {
+          "path": "src/lib/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "getPosts()"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 기존 src/app/page.tsx 내용 교체\n2. async Server Component\n3. getPosts() 호출 후 최대 10개 slice\n4. PostList 컴포넌트에 posts 전달\n5. metadata: { title: '블로그명', description: '...' } export\n6. Suspense + Skeleton으로 로딩 상태 처리 고려\n7. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "Status=발행됨 글 목록 최신순 표시. 최대 10개 제한. metadata 출력. npm run dev 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 3 핵심 기능 개발. NotionRenderer, PostCard, PostList, 홈페이지, 글 상세 페이지 구현."
+    },
+    {
+      "id": "cb9600f8-cbbc-4ce5-a2ba-7ba4b246241c",
+      "name": "[Phase 3] 글 상세 페이지 구현",
+      "description": "src/app/blog/[slug]/page.tsx를 구현한다. 제목/발행일/카테고리/태그 + NotionRenderer 본문 + 이전/다음 글 네비게이션 + generateStaticParams 포함.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "feabcf6b-6b11-485b-9297-86d3d1be620f"
+        }
+      ],
+      "createdAt": "2026-06-05T14:38:20.105Z",
+      "updatedAt": "2026-06-05T14:38:20.105Z",
+      "relatedFiles": [
+        {
+          "path": "src/app/blog/[slug]/page.tsx",
+          "type": "CREATE",
+          "description": "글 상세 페이지"
+        },
+        {
+          "path": "src/components/blog/NotionRenderer.tsx",
+          "type": "DEPENDENCY",
+          "description": "블록 렌더러"
+        },
+        {
+          "path": "src/lib/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "getPost()"
+        },
+        {
+          "path": "src/types/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "NotionPost 타입"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "Phase 3 완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/app/blog/[slug]/ 폴더 및 page.tsx 생성\n2. generateStaticParams(): getPosts()로 모든 글 slug 반환\n3. async Server Component — params.slug로 getPost() 호출\n4. 글 제목, 발행일, 카테고리(Badge), 태그(Badge) 표시\n5. NotionRenderer로 blocks 렌더링\n6. 이전/다음 글: getPosts() 결과에서 현재 글 index 기준으로 prev/next 링크\n7. metadata 동적 생성: { title: post.title, description: post.description }\n8. notFound() 처리(글 없을 때)\n9. docs/ROADMAP.md Phase 3 완료 기준 전체 체크",
+      "verificationCriteria": "글 상세 렌더링 확인. NotionRenderer 블록 출력. 이전/다음 네비게이션 동작. generateStaticParams 정상. npm run build 성공.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 3 핵심 기능 개발. NotionRenderer, PostCard, PostList, 홈페이지, 글 상세 페이지 구현."
+    },
+    {
+      "id": "8b1566cc-e74c-4889-8df0-e4d340e5e167",
+      "name": "[Phase 4] 카테고리 필터 페이지 구현",
+      "description": "src/app/category/[category]/page.tsx를 구현한다. 선택된 카테고리 글 목록 표시, 전체 카테고리 탭/사이드바, generateStaticParams 포함.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "cb9600f8-cbbc-4ce5-a2ba-7ba4b246241c"
+        }
+      ],
+      "createdAt": "2026-06-05T14:39:07.395Z",
+      "updatedAt": "2026-06-05T14:39:07.395Z",
+      "relatedFiles": [
+        {
+          "path": "src/app/category/[category]/page.tsx",
+          "type": "CREATE",
+          "description": "카테고리 필터 페이지"
+        },
+        {
+          "path": "src/components/blog/PostList.tsx",
+          "type": "DEPENDENCY",
+          "description": "글 목록"
+        },
+        {
+          "path": "src/lib/notion.ts",
+          "type": "DEPENDENCY",
+          "description": "getPosts()"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/app/category/[category]/ 폴더 및 page.tsx 생성\n2. generateStaticParams(): getPosts()로 고유 카테고리 목록 반환\n3. async Server Component — params.category로 필터링\n4. 카테고리 탭 UI (shadcn Tabs 또는 링크 목록)\n5. PostList로 필터된 글 목록 렌더링\n6. metadata: { title: `${category} — 블로그명` } export\n7. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "카테고리 클릭 시 해당 글만 표시. generateStaticParams 정상. metadata 출력.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 4 추가 기능(카테고리/검색/반응형/SEO) + Phase 5 최적화 및 배포."
+    },
+    {
+      "id": "18015f9d-a9af-4ccb-b110-65fe9fdf8b94",
+      "name": "[Phase 4] 클라이언트 사이드 검색 컴포넌트 구현",
+      "description": "글 제목 기반 실시간 검색 컴포넌트를 구현한다. 검색어 입력 시 즉시 필터링. 홈페이지에 통합.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "8b1566cc-e74c-4889-8df0-e4d340e5e167"
+        }
+      ],
+      "createdAt": "2026-06-05T14:39:07.395Z",
+      "updatedAt": "2026-06-05T14:39:07.395Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/blog/PostSearch.tsx",
+          "type": "CREATE",
+          "description": "검색 컴포넌트"
+        },
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "DEPENDENCY",
+          "description": "Input 컴포넌트"
+        },
+        {
+          "path": "src/app/page.tsx",
+          "type": "TO_MODIFY",
+          "description": "검색 컴포넌트 통합"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/components/blog/PostSearch.tsx 생성 ('use client')\n2. props: { posts: NotionPost[] }\n3. useState로 query 관리\n4. filtered = posts.filter(p => p.title.includes(query))\n5. shadcn Input 컴포넌트 사용\n6. PostList에 filtered 전달\n7. src/app/page.tsx에서 getPosts() 결과를 PostSearch에 전달\n8. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "검색어 입력 시 제목 기준 실시간 필터링. 빈 검색어 시 전체 목록 표시.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 4 추가 기능(카테고리/검색/반응형/SEO) + Phase 5 최적화 및 배포."
+    },
+    {
+      "id": "d244ec09-5fa4-4f18-abd5-721700861fd4",
+      "name": "[Phase 4] 반응형 디자인 전체 적용 및 모바일 메뉴",
+      "description": "375px/768px/1280px 브레이크포인트를 전체 페이지에 적용한다. Header 모바일 메뉴, PostList 그리드, 글 상세 페이지 반응형 확인.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "18015f9d-a9af-4ccb-b110-65fe9fdf8b94"
+        }
+      ],
+      "createdAt": "2026-06-05T14:39:07.395Z",
+      "updatedAt": "2026-06-05T14:39:07.395Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/layout/header.tsx",
+          "type": "TO_MODIFY",
+          "description": "모바일 메뉴 확인"
+        },
+        {
+          "path": "src/components/blog/PostList.tsx",
+          "type": "TO_MODIFY",
+          "description": "그리드 반응형"
+        },
+        {
+          "path": "src/app/blog/[slug]/page.tsx",
+          "type": "TO_MODIFY",
+          "description": "상세 반응형"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 전체 페이지 375/768/1280px 브레이크포인트 점검\n2. Header: 모바일에서 햄버거 메뉴(Sheet) 동작 확인\n3. PostList: grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 적용\n4. 글 상세: 본문 max-w-prose, 모바일 패딩 조정\n5. 카테고리 페이지: 탭 모바일 스크롤 처리\n6. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "375/768/1280px 레이아웃 모두 정상. 모바일 메뉴 동작. PostList 그리드 반응형.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 4 추가 기능(카테고리/검색/반응형/SEO) + Phase 5 최적화 및 배포."
+    },
+    {
+      "id": "9c08ad50-5718-47a1-a638-8177346a032d",
+      "name": "[Phase 4] 각 페이지 SEO metadata 설정",
+      "description": "홈, 글 상세, 카테고리 페이지에 title/description/OG 태그 metadata를 설정한다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "d244ec09-5fa4-4f18-abd5-721700861fd4"
+        }
+      ],
+      "createdAt": "2026-06-05T14:39:07.395Z",
+      "updatedAt": "2026-06-05T14:39:07.395Z",
+      "relatedFiles": [
+        {
+          "path": "src/app/page.tsx",
+          "type": "TO_MODIFY",
+          "description": "홈 metadata"
+        },
+        {
+          "path": "src/app/blog/[slug]/page.tsx",
+          "type": "TO_MODIFY",
+          "description": "동적 metadata"
+        },
+        {
+          "path": "src/app/category/[category]/page.tsx",
+          "type": "TO_MODIFY",
+          "description": "카테고리 metadata"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "Phase 4 완료 체크"
+        }
+      ],
+      "implementationGuide": "1. src/app/page.tsx — metadata: { title, description, openGraph }\n2. src/app/blog/[slug]/page.tsx — generateMetadata()로 동적 title/description/og:image\n3. src/app/category/[category]/page.tsx — generateMetadata()로 카테고리명 포함 title\n4. og:type, og:url, og:title, og:description 포함\n5. docs/ROADMAP.md Phase 4 완료 기준 전체 체크",
+      "verificationCriteria": "각 페이지 <title> 태그 정상 출력. OG 태그 출력 확인. 글 상세 동적 metadata 동작.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 4 추가 기능(카테고리/검색/반응형/SEO) + Phase 5 최적화 및 배포."
+    },
+    {
+      "id": "5e5e436c-b35d-4008-bdce-b9c26f6509f1",
+      "name": "[Phase 5] Notion 이미지 최적화 및 코드 하이라이팅",
+      "description": "next/image로 Notion CDN 이미지를 최적화하고, shiki로 코드 블록 신택스 하이라이팅을 적용한다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "9c08ad50-5718-47a1-a638-8177346a032d"
+        }
+      ],
+      "createdAt": "2026-06-05T14:39:07.395Z",
+      "updatedAt": "2026-06-05T14:39:07.395Z",
+      "relatedFiles": [
+        {
+          "path": "next.config.ts",
+          "type": "TO_MODIFY",
+          "description": "이미지 도메인 허용"
+        },
+        {
+          "path": "src/components/blog/NotionRenderer.tsx",
+          "type": "TO_MODIFY",
+          "description": "next/image + shiki 적용"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. next.config.ts에 images.remotePatterns에 Notion CDN 도메인 추가(files.notion.so, prod-files-secure.s3.us-west-2.amazonaws.com)\n2. NotionRenderer image 블록에서 <img> → next/image 교체\n3. npm install shiki 실행\n4. NotionRenderer code 블록에 shiki codeToHtml() 적용\n5. 다크/라이트 테마 지원\n6. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "Notion 이미지 next/image로 렌더링 정상. 코드 블록 신택스 하이라이팅 동작.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 4 추가 기능(카테고리/검색/반응형/SEO) + Phase 5 최적화 및 배포."
+    },
+    {
+      "id": "97d0f6dd-3f81-4bc0-a78c-cc39650337e9",
+      "name": "[Phase 5] shadcn/ui 컴포넌트 통합 정리 및 최종 품질 점검",
+      "description": "Badge, Card 등 shadcn/ui 컴포넌트 일관성을 점검하고, npm run check-all + npm run build 통과를 확인한다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "5e5e436c-b35d-4008-bdce-b9c26f6509f1"
+        }
+      ],
+      "createdAt": "2026-06-05T14:39:07.395Z",
+      "updatedAt": "2026-06-05T14:39:07.395Z",
+      "relatedFiles": [
+        {
+          "path": "src/components/blog/PostCard.tsx",
+          "type": "TO_MODIFY",
+          "description": "shadcn 통합 점검"
+        },
+        {
+          "path": "src/components/blog/NotionRenderer.tsx",
+          "type": "TO_MODIFY",
+          "description": "shadcn 통합 점검"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "완료 체크"
+        }
+      ],
+      "implementationGuide": "1. 전체 컴포넌트에서 shadcn/ui 사용 일관성 점검\n2. 불필요한 중복 스타일 제거\n3. npm run check-all (typecheck + lint + format) 통과\n4. npm run build 성공 확인\n5. docs/ROADMAP.md 해당 항목 체크",
+      "verificationCriteria": "npm run check-all 통과. npm run build 성공. TypeScript strict 오류 없음.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 4 추가 기능(카테고리/검색/반응형/SEO) + Phase 5 최적화 및 배포."
+    },
+    {
+      "id": "b02f819e-1a72-49c1-acb8-37e1481266f3",
+      "name": "[Phase 5] Vercel 배포 및 Lighthouse 품질 점검",
+      "description": "Vercel에 GitHub 저장소를 연동하고 환경변수를 설정한 후 프로덕션 배포한다. Lighthouse 점수 80점+, LCP 2.5초 이내를 목표로 한다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "97d0f6dd-3f81-4bc0-a78c-cc39650337e9"
+        }
+      ],
+      "createdAt": "2026-06-05T14:39:07.395Z",
+      "updatedAt": "2026-06-05T14:39:07.395Z",
+      "relatedFiles": [
+        {
+          "path": "next.config.ts",
+          "type": "REFERENCE",
+          "description": "빌드 설정 확인"
+        },
+        {
+          "path": "docs/ROADMAP.md",
+          "type": "TO_MODIFY",
+          "description": "Phase 5 완료 체크"
+        }
+      ],
+      "implementationGuide": "1. Vercel 프로젝트 생성 — GitHub 저장소 연동\n2. Vercel 환경변수 설정: NOTION_API_KEY, NOTION_DATABASE_ID\n3. 프로덕션 배포 실행\n4. 배포 후 홈/글 상세/카테고리 페이지 동작 검증\n5. Lighthouse Performance 측정 (목표: 80점+, LCP 2.5초 이내)\n6. 접근성 검토 (WCAG 2.1 AA)\n7. docs/ROADMAP.md Phase 5 전체 완료 체크",
+      "verificationCriteria": "Vercel URL에서 모든 페이지 정상 동작. Lighthouse 80점+. LCP 2.5초 이내. check-all 통과.",
+      "analysisResult": "Notion CMS Blog MVP — Phase 4 추가 기능(카테고리/검색/반응형/SEO) + Phase 5 최적화 및 배포."
+    }
+  ]
+}
